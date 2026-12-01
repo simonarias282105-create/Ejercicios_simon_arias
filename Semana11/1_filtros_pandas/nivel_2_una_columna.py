@@ -13,11 +13,13 @@ Ejecute desde la carpeta material_estudiante:  python 1_filtros_pandas/nivel_2_u
 import pandas as pd
 from pathlib import Path
 
-ARCHIVO_CSV = Path(__file__).with_name("notas.csv")
+ARCHIVO_CSV=Path(__file__).with_name('notas.csv')
+
+
+# 1. Lea el archivo notas.csv y guárdelo en la variable notas
 notas = pd.read_csv(ARCHIVO_CSV)
 
-# 1. Seleccione la columna "nombre" y guárdela en la variable nombres
-nombres = notas[["nombre"]['examen']]  # <--- COMPLETAR EL HUECO
-# 2. Mire el resultado (estas líneas ya están listas)
-print(nombres)
-print("Tipo:", type(nombres).__name__)
+# 2. Mire los datos (estas líneas ya están listas)
+print(notas.head)            # las primeras 3 filas
+print("Filas:", len(notas))     # cuántos estudiantes hay
+print("Columnas:", list(notas.columns))
