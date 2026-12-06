@@ -15,4 +15,17 @@ Compruebe: python verificar.py g3
 """
 
 # Escriba TODO su código debajo de esta línea
+import pandas as pd
+from pathlib import Path
 
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(RUTA)
+
+filtro = datos["Año"] >= 2010
+desde_2010= datos[filtro]
+
+filtro= datos["Nacimientos"] > 80000
+muchos_nacimientos= datos[filtro]
+
+print("Tablas desde 2010:\n", desde_2010)
+print("Tablas con muchos naciminetos:\n", muchos_nacimientos)
