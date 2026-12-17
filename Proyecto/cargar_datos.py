@@ -6,42 +6,63 @@ from pathlib import Path
 archivo = Path(__file__).parent / "datos" / "demanda_electrica.csv"
 
 
-
-import pandas as pd
-from pathlib import Path
-
-archivo = Path(__file__).parent / "datos" / "demanda_electrica.csv"
-
-
-# Cargar los datos
+# Funcion para cargar los datos
 def cargar_datos():
     datos = pd.read_csv(archivo)
     return datos
 
 
-# Calcular el promedio mensual
-def calcular_promedio(datos):
+# Funcion para mostrar la informacion
+def mostrar_datos(datos):
 
-    datos["mes"] = datos["fechaHora"].str.split("-").str[0] + "-" + datos["fechaHora"].str.split("-").str[1]
+    print("\nCantidad de registros:")
+    print(datos.shape)
 
-    promedio = datos.groupby("mes")[["MW", "MW_P"]].mean()
+    print("\nColumnas:")
+    print(datos.columns)
 
+
+# Funcion para filtrar los datos de un mes
+def filtrar_mes(datos, mes):
+    filtro = datos[datos["fechaHora"].str.contains("-" + mes + "-")]
+    return filtro
+
+
+# Funcion para calcular el promedio de un mes
+def calcular_promedio(datos, mes):
+    datos_mes = filtrar_mes(datos, mes)
+    promedio = datos_mes["MW"].mean()
     return promedio
+
+
+# Funcion para mostrar los promedios de todos los meses
+def mostrar_promedios(datos):
+
+    print("\nPROMEDIO DE DEMANDA ELECTRICA")
+
+    print("Enero:", calcular_promedio(datos, "01"))
+    print("Febrero:", calcular_promedio(datos, "02"))
+    print("Marzo:", calcular_promedio(datos, "03"))
+    print("Abril:", calcular_promedio(datos, "04"))
+    print("Mayo:", calcular_promedio(datos, "05"))
+    print("Junio:", calcular_promedio(datos, "06"))
+    print("Julio:", calcular_promedio(datos, "07"))
+    print("Agosto:", calcular_promedio(datos, "08"))
+    print("Septiembre:", calcular_promedio(datos, "09"))
+    print("Octubre:", calcular_promedio(datos, "10"))
+    print("Noviembre:", calcular_promedio(datos, "11"))
+    print("Diciembre:", calcular_promedio(datos, "12"))
 
 
 # Programa principal
 def main():
 
-    print("Cargando datos...")
-
     datos = cargar_datos()
 
-    promedio = calcular_promedio(datos)
+    mostrar_datos(datos)
 
-    print("\nPROMEDIO DE DEMANDA ELECTRICA")
-    print(promedio)
+    mostrar_promedios(datos)
 
 
 if __name__ == "__main__":
     main()
-
