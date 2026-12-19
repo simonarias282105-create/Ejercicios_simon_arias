@@ -36,10 +36,38 @@ Revisamos:  python comprobar.py
 """
 
 # Escribimos TODO nuestro código debajo de esta línea
+#Conversion de kWh a GWh
+def a_gwh(kwh):
+    gwh = kwh / 1000000
+    return round(gwh, 1)#La función Round redondea el número a la cantidad decimal deseada
 
+# Solicitar un año valido
+def pedir_anio(minimo, maximo):
+    while True:
+        try:
+            anio = int(input("Ingrese un año: "))
 
+            if anio >= minimo and anio <= maximo:
+                return anio
 
+            else:
+                print("Error: el año esta fuera del rango permitido.")
 
+        except ValueError:
+            print("Error: debe ingresar un numero entero valido.")
+
+# PRUEBAS DEL MODULO
 if __name__ == "__main__":
-     pass
-     #TODO Aquí va el código de pruebas de este modulo
+
+    # Pruebas de conversion
+    print("4562000 kWh =", a_gwh(4562000), "GWh")
+    print("0 kWh =", a_gwh(0), "GWh")
+    print("49000 kWh =", a_gwh(49000), "GWh")
+
+    # Prueba de solicitud de año
+
+    print("\nSeleccion de año")
+
+    anio = pedir_anio(2019, 2025)
+
+    print("Año seleccionado:", anio)

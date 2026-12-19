@@ -37,3 +37,61 @@ Revisamos:  python comprobar.py
 """
 
 # Escribimos TODO nuestro código debajo de esta línea
+
+import pandas as pd
+from pathlib import Path
+
+RUTA = Path(__file__).resolve().parent / "generacion_electrica_cr.csv"
+
+# Cargar los datos
+import pandas as pd
+from pathlib import Path
+
+RUTA = Path(__file__).resolve().parent / "generacion_electrica_cr.csv"
+
+
+#Cargar los datos
+def cargar_datos(ruta):
+    try:
+        datos = pd.read_csv(ruta)
+        return datos
+
+    except FileNotFoundError:
+        print("Error: no se encontro el archivo CSV.")
+        return None
+
+
+#Agregar energia total
+def agregar_total(datos):
+    copia_nueva = datos.copy()
+    copia_nueva["Energia_Total"] = copia_nueva["Energia_Punta"] + copia_nueva["Energia_Valle"] + copia_nueva["Energia_Noche"]
+    return copia_nueva
+
+
+#Preparar los datos
+def preparar_datos():
+    datos = cargar_datos(RUTA)
+
+    if datos is None:
+        return None
+
+    datos = agregar_total(datos)
+
+    return datos
+
+# PRUEBAS DEL MODULO
+if __name__ == "__main__":
+    datos = preparar_datos()
+
+    if datos is not None:
+        print("Primeras filas de los datos:")
+        print(datos.head())
+
+        # Filtrar los datos de Tejona en 2021
+        filtro = datos[
+            (datos["Planta"] == "Tejona") &
+            (datos["Año"] == 2021)
+        ]
+
+        print("\nCantidad de meses:")
+        print(len(filtro))

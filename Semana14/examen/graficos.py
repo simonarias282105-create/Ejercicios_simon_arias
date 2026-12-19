@@ -34,3 +34,51 @@ Revisamos:  python comprobar.py
 """
 
 # Escribimos TODO nuestro código debajo de esta línea
+import matplotlib.pyplot as plt
+from datos import preparar_datos
+
+import sys
+print(sys.executable)
+
+import matplotlib.pyplot as plt
+
+# Graficar energia por año
+def graficar_por_anio(datos, archivo, fuente=None):
+
+    #Filtrar por fuente si se recibe una
+    if fuente is not None:
+        datos = datos[datos["Fuente"].str.lower() == fuente.lower()]
+
+    #Calcular la energia total de cada año en GWh
+    energia_anual = datos.groupby("Año")["Energia_Total"].sum() / 1000000
+
+    #Crear grafico de linea
+    ejes = energia_anual.plot(kind="line", marker="o")
+
+    # Agregar titulo y nombres a los ejes
+    if fuente is None:
+        ejes.set_title("Energia electrica total por año")
+    else:
+        ejes.set_title("Energia electrica por año - " + fuente)
+
+    ejes.set_xlabel("Año")
+    ejes.set_ylabel("Energia total (GWh)")
+
+    # Ajustar diseño y guardar imagen
+    plt.tight_layout()
+    plt.savefig(archivo)
+
+    return ejes
+
+# PRUEBAS DEL MODULO
+if __name__ == "__main__":
+    datos = preparar_datos()
+
+    if datos is not None:
+        # Grafico de todas las fuentes
+        graficar_por_anio(datos, "energia_todas_fuentes.png")
+
+        # Grafico de nuestra fuente asignada
+        graficar_por_anio(datos, "energia_eolica.png", "Eólica")
+
+        print("Los graficos se guardaron correctamente.")

@@ -40,3 +40,94 @@ Revisamos:  python comprobar.py
 """
 
 # Escribimos TODO nuestro código debajo de esta línea
+
+import pandas as pd
+from datos import preparar_datos
+
+#Resumen general
+# REQUISITO 4: Resumen general
+
+def resumen(datos):
+    if datos.empty:
+        return {
+            "registros": 0,
+            "plantas": 0,
+            "total_gwh": 0.0,
+            "porcentaje_hidrica": 0.0
+        }
+
+    registros = len(datos)
+
+    # Contar plantas diferentes
+    lista_plantas = []
+    for nombre in datos["Planta"]:
+        if nombre not in lista_plantas:
+            lista_plantas.append(nombre)
+    plantas = len(lista_plantas)
+
+    # Calcular energia total
+    total = datos["Energia_Total"].sum()
+    total_gwh = round(total / 1000000, 1)
+
+    # Calcular porcentaje de energia hidrica
+    hidrica = datos[datos["Fuente"].str.lower() == "hídrica"]
+    energia_hidrica = hidrica["Energia_Total"].sum()
+
+    if total > 0:
+        porcentaje_hidrica = round((energia_hidrica / total) * 100, 1)
+    else:
+        porcentaje_hidrica = 0.0
+
+    resultado = {
+        "registros": registros,
+        "plantas": plantas,
+        "total_gwh": total_gwh,
+        "porcentaje_hidrica": porcentaje_hidrica
+    }
+
+    return resultado
+
+
+
+#Planta con mayor produccion
+def planta_record(datos, anio):
+    datos_anio = datos[datos["Año"] == anio]
+
+    if datos_anio.empty:
+        return None
+
+    plantas = []
+    for nombre in datos_anio["Planta"]:
+        if nombre not in plantas:
+            plantas.append(nombre)
+
+    mayor_energia = 0
+    planta = ""
+
+    for nombre in plantas:
+        filtro = datos_anio[datos_anio["Planta"] == nombre]
+        energia = filtro["Energia_Totall"].sum()
+
+        if energia > mayor_energia:
+            mayor_energia = energia
+            planta = nombre
+
+    return (planta, int(mayor_energia))
+
+# PRUEBAS DEL MODULO
+if __name__ == "__main__":
+
+    datos = preparar_datos()
+
+    if datos is not None:
+        print("RESUMEN GENERAL")
+        resultado = resumen(datos)
+
+        print(resultado)
+
+        print("\nPLANTA CON MAYOR PRODUCCION")
+        resultado_planta = planta_record(datos, 2021)
+        print(resultado_planta)
+
+        print("\nPRUEBA DE AÑO INEXISTENTE")
+        print(planta_record(datos, 2018))
