@@ -43,7 +43,7 @@ Compruebe: python verificar.py analisis
 """
 
 # Escriba TODO su código debajo de esta línea
-import pandas as pd
+import pandas as pd 
 import matplotlib.pyplot as plt
 
 def resumen(df):

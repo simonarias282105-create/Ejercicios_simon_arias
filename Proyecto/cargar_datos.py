@@ -1,8 +1,10 @@
 
 
+
 import pandas as pd
 from pathlib import Path
 
+# Ubicacion del archivo CSV
 archivo = Path(__file__).parent / "datos" / "demanda_electrica.csv"
 
 
@@ -14,53 +16,67 @@ def cargar_datos():
 
 # Funcion para mostrar la informacion
 def mostrar_datos(datos):
-
-    print("\nCantidad de registros:")
+    print("\nCANTIDAD DE REGISTROS:")
     print(datos.shape)
 
-    print("\nColumnas:")
+    print("\nCOLUMNAS:")
     print(datos.columns)
 
+# Funcion para filtrar los datos desde el año 2020
+def filtrar_años(datos):
+    datos = datos[
+        datos["fechaHora"].str.contains(
+            "2020-|2021-|2022-|2023-|2024-|2025-|2026-"
+        )
+    ]
+    return datos
 
-# Funcion para filtrar los datos de un mes
-def filtrar_mes(datos, mes):
-    filtro = datos[datos["fechaHora"].str.contains("-" + mes + "-")]
-    return filtro
+# Funcion para calcular el promedio de un mes y año
+def calcular_promedio(datos, año, mes):
+    filtro = datos[
+        datos["fechaHora"].str.contains(año + "-" + mes + "-")
+    ]
 
-
-# Funcion para calcular el promedio de un mes
-def calcular_promedio(datos, mes):
-    datos_mes = filtrar_mes(datos, mes)
-    promedio = datos_mes["MW"].mean()
+    promedio = filtro["MW"].mean()
     return promedio
 
-
-# Funcion para mostrar los promedios de todos los meses
+# Funcion para mostrar los promedios de todos los años
 def mostrar_promedios(datos):
+    datos = filtrar_años(datos)
 
-    print("\nPROMEDIO DE DEMANDA ELECTRICA")
+    ultimo_año = 2026
+    año = 2020
 
-    print("Enero:", calcular_promedio(datos, "01"))
-    print("Febrero:", calcular_promedio(datos, "02"))
-    print("Marzo:", calcular_promedio(datos, "03"))
-    print("Abril:", calcular_promedio(datos, "04"))
-    print("Mayo:", calcular_promedio(datos, "05"))
-    print("Junio:", calcular_promedio(datos, "06"))
-    print("Julio:", calcular_promedio(datos, "07"))
-    print("Agosto:", calcular_promedio(datos, "08"))
-    print("Septiembre:", calcular_promedio(datos, "09"))
-    print("Octubre:", calcular_promedio(datos, "10"))
-    print("Noviembre:", calcular_promedio(datos, "11"))
-    print("Diciembre:", calcular_promedio(datos, "12"))
+    meses = ["01", "02", "03", "04", "05", "06",
+             "07", "08", "09", "10", "11", "12"]
+
+    nombres = ["Enero", "Febrero", "Marzo", "Abril",
+               "Mayo", "Junio", "Julio", "Agosto",
+               "Septiembre", "Octubre", "Noviembre",
+               "Diciembre"]
+
+    while año <= ultimo_año:
+        print("\n===================================")
+        print("PROMEDIO DE DEMANDA ELECTRICA -", año)
+        print("===================================")
+
+        numero_mes = 0
+
+        while numero_mes < 12:
+            promedio = calcular_promedio(
+                datos, str(año), meses[numero_mes]
+            )
+
+            print(nombres[numero_mes] + ":", promedio)
+
+            numero_mes += 1
+
+        año += 1
 
 
-# Programa principal
 def main():
-
     datos = cargar_datos()
-
     mostrar_datos(datos)
-
     mostrar_promedios(datos)
 
 
